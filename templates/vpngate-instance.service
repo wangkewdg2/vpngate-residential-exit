@@ -1,0 +1,21 @@
+[Unit]
+Description=VPNGate COUNTRY residential tunnel (VPNGATE_DEV + proxy 127.0.0.1:VPNGATE_PROXY_PORT)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/vpngate-INSTANCE
+Environment=VPNGATE_BASE=/opt/vpngate-INSTANCE
+Environment=VPNGATE_COUNTRY=XX
+Environment=VPNGATE_DEV=tunN
+Environment=VPNGATE_TABLE=10N
+Environment=VPNGATE_DEV2=tunM
+Environment=VPNGATE_TABLE2=10M
+Environment=VPNGATE_PROXY_PORT=PORT
+Environment=VPNGATE_PROXY2_PORT=PORT2
+ExecStart=/usr/bin/python3 /opt/vpngate-INSTANCE/vpngate_supervisor.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

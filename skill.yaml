@@ -1,0 +1,5 @@
+name: vpngate_residential_exit
+title: VPNGate residential exit deployment
+description: 当用户要在某台 VPS 上搭 VPNGate 志愿者节点的指定国家住宅出口、给 Xray 做按 geosite 的国家分流（如 AI 站走韩国住宅、Meta/muse.ai 走日本住宅）、排查或维护已部署的 vpngate-jp/vpngate-kr 自研守护、更新 geosite.dat，或评估用自研守护替代 AimiliVPN 时使用。skill 内含环境变量参数化的守护脚本（自动选节点、验国家与住宅属性、备用池预验、故障约 12 秒切换）、Aimili 代理代码的设备绑定改造法、Xray 接入与 geosite 运维（dlc.dat 更新、分类存在性假名对照、facebook 与 meta 分类的区别）、三层验证清单与全部实测坑位。
+category: "Work and knowledge"
+include_in_prompt: true
