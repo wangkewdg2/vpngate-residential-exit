@@ -4,6 +4,13 @@ An agent skill for deploying a **country-pinned VPNGate residential exit** on a 
 
 给 AI agent 用的 skill：在一台小 VPS 上搭指定国家的 VPNGate 住宅出口，自动选节点、验国家与住宅属性、坏节点自动切换，实测故障恢复约 12 秒（杀进程型）/ 45 秒（节点静默死亡型）。
 
+## TL;DR
+
+- **What:** a self-healing supervisor that keeps a VPNGate OpenVPN tunnel pinned to one country, with the exit continuously verified as *that country* and *residential* (not a datacenter or relay IP).
+- **Failover:** a pre-verified standby pool takes over in **~12 s** when the tunnel process dies, ~45 s when a node dies silently — measured on a 1 vCPU / 512 MB VPS.
+- **Footprint:** ~30 MB RAM per country instance, no web panel; one Python supervisor, all per-instance settings via environment variables.
+- **Use it for:** giving Xray (or any local proxy consumer) a stable per-country residential egress for geosite-based split routing.
+
 ## Why
 
 - VPNGate has free residential exits in many countries, but nodes are volunteers: they die often, and many are relays or datacenter IPs that get rejected.
